@@ -1,0 +1,34 @@
+{
+  "pickupLocation": "Barcelona Airport",
+  "driverAge": 40,
+  "insurance": ["Basic", "Premium"],
+  "testConfig": {
+    "viewport": {
+      "width": 430,
+      "height": 932
+    },
+    "timeouts": {
+      "pageLoad": 10000,
+      "elementWait": 5000
+    }
+  },
+  "selectors": {
+    "searchForm": "[data-testid='search-form'], .search-form, form",
+    "pickupInput": "input[placeholder*='pickup'], input[name*='pickup'], #pickup-location",
+    "pickupDateInput": "input[name*='pickup-date'], input[placeholder*='pickup'], .date-picker-pickup",
+    "returnDateInput": "input[name*='return-date'], input[placeholder*='return'], .date-picker-return",
+    "ageSelect": "select[name*='age'], input[name*='age'], #driver-age",
+    "searchButton": "button[type='submit'], .search-button, .btn-search",
+    "carItems": ".car-item, .vehicle-card",
+    "rateOptions": ".rate-option, .insurance-option",
+    "continueButton": "button:contains('Continue'), button:contains('Proceed'), button:contains('Next')",
+    "driverInfoTitle": "h1, h2, .page-title",
+    "rateSummary": ".selected-rate, .insurance-summary, .booking-summary"
+  },
+  "expectedResults": {
+    "basicRate": "Basic",
+    "premiumRate": "Premium",
+    "driverInfoPageTitle": "Driver Information",
+    "vehicleType": "SUV"
+  }
+}
