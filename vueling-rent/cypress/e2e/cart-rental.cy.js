@@ -12,6 +12,7 @@ describe("Car Rental Insurance Selection", () => {
     cy.clearCookies();
     cy.visit("https://cars.vueling.com/");
     cy.get("body").should("be.visible");
+    cy.get('[data-testid="cookieAccept"]:visible').click()
   });
 
   it("should succesfully select Basic Rate", () => {
@@ -74,10 +75,14 @@ describe("Car Rental Insurance Selection", () => {
       .then((month) => {
         cy.get(".ct-datepicker-week").contains(formattedReturnedDay).click();
       });
-    
-      cy.get("button[data-auto-id='btnSearch']").click();
 
-      cy.wait(10000); // Wait for 10 seconds to ensure the page loads
+    cy.get("button[data-auto-id='btnSearch']").should("be.visible").click();
+
+    cy.get("div[data-car-group='suv']", { timeout: 20000 }).should("be.visible");
+    cy.get("div[data-car-group='suv']").click();
+
+    // cy.get("div[data-car-group='suv']", { timeout: 20000 }).click();
+    // cy.get("button[data-auto-id='btnPaymentFooter']").click();
 
   });
 });
